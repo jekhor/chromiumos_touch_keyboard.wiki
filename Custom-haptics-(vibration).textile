@@ -1,0 +1,40 @@
+In order to change the haptics (vibration strength) of the Keyboard one can adjust it in the 
+"touch-keyboard-handler.service" file located in "/usr/lib/systemd/system/".
+
+The touch-keyboard-handler.service file looks like this:
+
+[Unit]
+Description=Touch keyboard handler
+
+[Service]
+WorkingDirectory=/etc/touch_keyboard
+ExecStart=/usr/bin/touch_keyboard_handler
+Type=simple
+
+
+*!! WARNING !!*
+*! Be very careful adjusting the strength and duration !*
+*!! You can DAMAGE/DESTROY the motors and the Device !!*
+*! Adjust in small steps is advised !*
+
+
+The parameters -m (magnitude/strength value-range= 0 - 1.0) and -D (duration in milliseconds).
+
+To remove any haptics (vibration strength) for saving battery or simply because you don't like it,
+one can adjust by simply adding "-m 0 -D 0" to the "ExecStart=" command.
+So the file would look like this:
+
+[Unit]
+Description=Touch keyboard handler
+
+[Service]
+WorkingDirectory=/etc/touch_keyboard
+ExecStart=/usr/bin/touch_keyboard_handler -m 0 -D 0
+Type=simple
+
+
+After edditing, save the file and reload the service file by:
+systemctl daemon reload
+systemctl restart touch-keyboard-handler.service
+
+or reboot your Device.
