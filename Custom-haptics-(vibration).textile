@@ -40,3 +40,5 @@ systemctl daemon reload
 systemctl restart touch-keyboard-handler.service
 
 or reboot your Device.
+
+To keep your customization between package updates, move the service file to /etc/systemd/system and execute `systemctl install touch-keyboard-handler.service`
