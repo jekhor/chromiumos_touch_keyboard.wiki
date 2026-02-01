@@ -20,6 +20,8 @@ Type=simple
 
 The parameters -m (magnitude/strength value-range= 0 - 1.0) and -D (duration in milliseconds).
 
+Default values are 1.0 for magnitude, 4 ms for duration.
+
 To remove any haptics (vibration strength) for saving battery or simply because you don't like it,
 one can adjust by simply adding "-m 0 -D 0" to the "ExecStart=" command.
 So the file would look like this:
