@@ -61,6 +61,8 @@ making the "right" key the "left" key
 92,7;9,5;228,3;13;LEFT;105;;
 ```
 
+Actually you can create a new 'key' at any place outside of touchpad area, see `layout-touchpad.csv` for coordinates.
+
 Don't forget to save your `layout.csv`
 as `/etc/touch_keyboard/layout.csv`.
 
